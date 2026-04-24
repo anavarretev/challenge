@@ -1,0 +1,69 @@
+spring:
+  application:
+    name: challenge
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL} #jdbc:postgresql://localhost:5432/challenge_tempo
+    username: ${SPRING_DATASOURCE_USERNAME} #app_user
+    password: ${SPRING_DATASOURCE_PASSWORD} #app_password
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 30000
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  data:
+    redis:
+      host: ${SPRING_REDIS_HOST} #localhost
+      port: ${SPRING_REDIS_PORT} #6379
+      timeout: 6000
+      lettuce:
+        pool:
+          max-active: 10
+          max-idle: 5
+          min-idle: 2
+
+  cache:
+    type: redis
+
+app:
+  cache:
+    percentage-ttl-minutes: 30
+  external:
+    percentage-api-url: "https://webhook.site/30801e70-2e20-4741-bdf7-c2a3558bf2b7"
+  rate-limit:
+    max-request: 3
+    window-seconds: 60
+
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api/v1
+
+springdoc:
+  packages-to-scan: cl.tempo.challenge
+  paths-to-match: /**
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: always # para Prod when_authorized

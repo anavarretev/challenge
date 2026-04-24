@@ -1,0 +1,30 @@
+spring:
+  # Configuración de Base de Datos en Memoria (H2)
+  datasource:
+    url: jdbc:h2:mem:challenge_tempo;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  # Configuración de JPA / Hibernate
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true # Útil para ver qué hace el test por debajo
+
+  # configuraciones ed redis
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+
+  # Desactivar caché real para evitar dependencias de Redis o similares
+  cache:
+    type: none
+
+# Configuración de variables personalizadas (ajusta según tus @Value)
+api:
+  external:
+    url: http://localhost:8080
