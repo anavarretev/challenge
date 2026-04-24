@@ -264,11 +264,20 @@ com.tempo.challenge
 ├── shared
 ```
 
-***Cada módulo contiene:***
+***Los módulos calculation y history contienen:***
 
 - domain
 - application
 - infrastructure
+
+***El módulo shared contiene:***
+
+- config
+- dto
+- exception
+- filter
+
+
 
 ---
 
